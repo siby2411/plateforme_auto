@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Etat Ventes et Locations{% endblock %}
+
+{% block content %}
+<h2>Etat des Ventes et Locations par Période</h2>
+
+<form method="get" class="mb-4">
+  <div class="row g-3 align-items-center">
+    <div class="col-auto">
+      <label for="date_debut" class="col-form-label">Date début :</label>
+    </div>
+    <div class="col-auto">
+      <input type="date" id="date_debut" name="date_debut" value="{{ request.args.get('date_debut', '') }}" class="form-control" />
+    </div>
+    <div class="col-auto">
+      <label for="date_fin" class="col-form-label">Date fin :</label>
+    </div>
+    <div class="col-auto">
+      <input type="date" id="date_fin" name="date_fin" value="{{ request.args.get('date_fin', '') }}" class="form-control" />
+    </div>
+    <div class="col-auto">
+      <button type="submit" class="btn btn-primary">Filtrer</button>
+    </div>
+  </div>
+</form>
+
+<canvas id="ventesLocationsChart" width="400" height="200"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('ventesLocationsChart').getContext('2d');
+const chart = new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: {{ labels|tojson|safe }},
+    datasets: [
+      {
+        label: 'Ventes',
+        backgroundColor: 'rgba(54, 162, 235, 0.7)',
+        borderColor: 'rgba(54, 162, 235, 1)',
+        borderWidth: 1,
+        data: {{ ventes|tojson|safe }},
+      },
+      {
+        label: 'Locations',
+        backgroundColor: 'rgba(255, 159, 64, 0.7)',
+        borderColor: 'rgba(255, 159, 64, 1)',
+        borderWidth: 1,
+        data: {{ locations|tojson|safe }},
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    scales: {
+      y: { beginAtZero: true }
+    }
+  }
+});
+</script>
+
+{% endblock %}
+

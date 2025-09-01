@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head><title>Liste des paiements</title></head>
+<body>
+<h2>Liste des paiements</h2>
+<form method="GET">
+  Filtrer par client ID: <input type="number" name="client_id">
+  Date début: <input type="date" name="date_debut">
+  Date fin: <input type="date" name="date_fin">
+  <input type="submit" value="Filtrer">
+</form>
+<table border="1">
+<tr><th>ID</th><th>ID Location</th><th>Date</th><th>Montant</th><th>Mode</th><th>Client</th></tr>
+{% for paiement in paiements %}
+<tr>
+  <td>{{ paiement[0] }}</td>
+  <td>{{ paiement[1] }}</td>
+  <td>{{ paiement[2] }}</td>
+  <td>{{ paiement[3] }}</td>
+  <td>{{ paiement[4] }}</td>
+  <td>{{ paiement[5] }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajouter une voiture</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-light bg-light p-3">
+    <a class="navbar-brand" href="#">
+        <img src="/static/logo.png" width="40" height="40" alt="Omzga Informatique Logo" class="d-inline-block align-text-top">
+        Omzga Informatique - Gestion Automobile
+    </a>
+</nav>
+<div class="container mt-4">
+    <h2>Ajouter une voiture</h2>
+    <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+        <div class="mb-3">
+            <label for="immatriculation" class="form-label">Immatriculation</label>
+            <input type="text" class="form-control" id="immatriculation" name="immatriculation" required>
+        </div>
+        <div class="mb-3">
+            <label for="moteur" class="form-label">Moteur</label>
+            <input type="text" class="form-control" id="moteur" name="moteur" required>
+        </div>
+        <div class="mb-3">
+            <label for="boite_vitesse" class="form-label">Boîte de vitesse</label>
+            <input type="text" class="form-control" id="boite_vitesse" name="boite_vitesse" required>
+        </div>
+        <div class="mb-3">
+            <label for="modele" class="form-label">Modèle</label>
+            <input type="text" class="form-control" id="modele" name="modele" required>
+        </div>
+        <div class="mb-3">
+            <label for="categorie" class="form-label">Catégorie</label>
+            <input type="text" class="form-control" id="categorie" name="categorie" required>
+        </div>
+        <div class="mb-3">
+            <label for="date_fabrication" class="form-label">Date de fabrication</label>
+            <input type="date" class="form-control" id="date_fabrication" name="date_fabrication" required>
+        </div>
+        <div class="mb-3">
+            <label for="image" class="form-label">Image du véhicule</label>
+            <input class="form-control" type="file" id="image" name="image" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+</div>
+<script>
+// Bootstrap form validation script
+(() => {
+  'use strict'
+  const forms = document.querySelectorAll('.needs-validation')
+  Array.from(forms).forEach(form => {
+    form.addEventListener('submit', event => {
+      if (!form.checkValidity()) {
+        event.preventDefault()
+        event.stopPropagation()
+      }
+      form.classList.add('was-validated')
+    }, false)
+  })
+})();
+</script>
+</body>
+</html>
+

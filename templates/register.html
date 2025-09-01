@@ -1,0 +1,16 @@
+<form method="POST">
+  <label>Nom d'utilisateur :</label>
+  <input type="text" name="nom_utilisateur" required><br>
+  <label>Mot de passe :</label>
+  <input type="password" name="mot_de_passe" required><br>
+  <label>Rôle :</label>
+  <select name="role">
+    <option value="user">Utilisateur</option>
+    <option value="admin">Administrateur</option>
+  </select><br>
+  <button type="submit">S'inscrire</button>
+  {% if error %}
+  <p style="color:red;">{{ error }}</p>
+  {% endif %}
+</form>
+

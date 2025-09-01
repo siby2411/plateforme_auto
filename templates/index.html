@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Omega Informatique - Accueil</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body { padding-top: 70px; }
+    .navbar-brand { font-weight: bold; }
+    .partner img { cursor: pointer; border-radius: 8px; transition: transform 0.3s; }
+    .partner img:hover { transform: scale(1.05); }
+    .car-card img { border-radius: 8px; transition: transform 0.3s; }
+    .car-card img:hover { transform: scale(1.05); }
+    .whatsapp-btn {
+      background: #25d366; color: white; border-radius: 25px; padding: 8px 20px;
+      text-decoration: none; font-weight: 600; display: inline-flex; align-items: center;
+      gap: 8px; transition: background 0.3s ease;
+    }
+    .whatsapp-btn:hover { background: #128c7e; }
+    /* Dimensions réduites pour carrousels */
+    .carousel-inner img {
+      max-height: 300px;
+      object-fit: contain;
+      margin: auto;
+    }
+    /* Texte de présentation rouge */
+    .presentation {
+      color: red;
+      font-weight: bold;
+      margin-bottom: 30px;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+  <div class="container">
+    <a href="/" class="navbar-brand">Omega Informatique</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav_menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav_menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="/galerie">Galerie</a></li>
+<li class="nav-item"><a class="nav-link" href="/omega1">SITE1</a></li>
+
+<li class="nav-item"><a class="nav-link" href="/hub">HUB1</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="container text-center my-5">
+  <h1>Bienvenue sur Omega Informatique</h1>
+  <p>Votre plateforme d’intermédiation de vente et location de voitures</p>
+  <p>Contactez Mr Siby : <strong>776542803</strong></p>
+</header>
+
+<!-- Slogan -->
+<section class="container mb-5 text-center">
+  <h2>Slogan de l'entreprise</h2>
+  <p class="lead fst-italic">"Votre partenaire de confiance dans la vente et location automobile en Afrique."</p>
+</section>
+
+<!-- Texte de présentation rouge -->
+<section class="container presentation">
+  <p>
+    Omega Informatique est une société spécialisée dans l’intermédiation automobile, forte d’une expérience de plus de 10 ans.<br />
+    Notre parcours s’appuie sur un savoir-faire robuste en marketing digital, référencement et développement d’audience.<br />
+    Nous offrons une vitrine performante pour vos produits et un accompagnement complet pour booster votre visibilité et vos ventes.
+  </p>
+</section>
+
+   <h1>Galerie des partenaires</h1>
+    <div>
+      {% for image in images %}
+        <img src="{{ url_for('static', filename=image) }}" alt="Image partenaire" style="max-width:200px; margin:5px;">
+      {% else %}
+        <p>Aucune image trouvée.</p>
+      {% endfor %}
+    </div>
+
+
+
+<!-- Carrousels publicitaires -->
+<section id="publicites" class="container my-5">
+  <h2 class="text-center mb-4">Nos Offres & Publicités</h2>
+  <div id="carouselPublicites" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <!-- Item 1 -->
+      <div class="carousel-item active">
+        <img src="static/images/publicites/pub5.png" class="d-block mx-auto" alt="Pub 1" />
+      </div>
+      <!-- Item 2 -->
+      <div class="carousel-item">
+        <img src="static/images/publicites/pub6.png" class="d-block mx-auto" alt="Pub 2" />
+      </div>
+      <!-- Item 3 -->
+      <div class="carousel-item">
+        <img src="static/images/publicites/pub7.png" class="d-block mx-auto" alt="Pub 3" />
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselPublicites" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Précédent</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselPublicites" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Suivant</span>
+    </button>
+  </div>
+</section>
+
+<!-- Section partenaires -->
+<section class="container my-4">
+  <h2>Nos partenaires</h2>
+  <div class="row g-3" id="partners-list">
+    <!-- Chargement dynamique via JS ou template -->
+  </div>
+</section>
+
+<!-- Section slogans conseils -->
+<section class="container my-4">
+  <h2>Slogans & Conseils</h2>
+  <ul>
+    <li>🏢 Confiance et Sécurité - Partenaires vérifiés et certifiés</li>
+    <li>💰 Meilleurs Prix - Comparaison de centaines d'offres</li>
+    <li>⚡ Service Rapide - Processus simplifié et efficace</li>
+    <li>💡 Conseil Achat - Vérification historique et documents</li>
+    <li>🚗 Location - Contrats clairs, assurance complète</li>
+  </ul>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Exemple simple d'appel à une API partenaire pour afficher les partenaires
+  fetch('/api/partenaires')
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById('partners-list');
+      container.innerHTML = '';
+      data.forEach(p => {
+        container.innerHTML += \`
+          <div class="col-sm-6 col-md-3 partner text-center">
+            <img src="\${p.image}" alt="\${p.nom}" class="img-fluid mb-2" />
+            <h5>\${p.nom}</h5>
+            <p>\${p.slogan}</p>
+            <p>📞 \${p.telephone}<br />✉️ \${p.email}</p>
+          </div>
+        \`;
+      });
+    });
+</script>
+</body>
+</html>
+

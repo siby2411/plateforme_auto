@@ -1,0 +1,914 @@
+ <!DOCTYPE html>
+<html lang="fr" class="">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title> OMEGA | INFORMATIQUE</title>
+    <meta name="description" content="Achetez et vendez en ligne sur le plus grand site de petites annonces neuf &amp; occasion au Sénégal. Déposez une annonce gratuitement ou trouvez la bonne affaire.">
+    <meta name="robots" content="INDEX, FOLLOW">
+    <link rel="canonical" href="{{ url_for('main.hub') }}">
+    <link rel="shortcut icon" sizes="any" href="{{ url_for('static', filename='favicon/favicon.ico') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon/favicon.svg') }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='favicon/apple-touch-icon.png') }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='favicon/favicon-32x32.png') }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='favicon/favicon-16x16.png') }}">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #4292d0;
+            --secondary-color: #2c3e50;
+            --light-bg: #f5f7f9;
+            --text-color: #333;
+            --link-color: #4292d0;
+            --border-color: #ddd;
+            --spacing-unit: 1rem;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #fff;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #fff;
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #327ac0;
+        }
+
+        .btn-default {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-default:hover {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        
+        /* Header */
+        .header {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header__inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        
+        .header-logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .header-logo__image {
+            height: 40px;
+            width: auto;
+        }
+
+        .header-cta {
+            margin-left: 1rem;
+        }
+
+        .header__buttons-section {
+            display: flex;
+            align-items: center;
+        }
+
+        .header-auth__item {
+            margin-right: 1rem;
+        }
+
+        .global-search {
+            flex-grow: 1;
+            margin: 0 2rem;
+        }
+        
+        .global-search__form {
+            display: flex;
+            border: 1px solid var(--border-color);
+            border-radius: 25px;
+            overflow: hidden;
+        }
+        
+        .global-search__query-input {
+            border: none;
+            padding: 0.5rem 1rem;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .global-search__button {
+            background: none;
+            border: none;
+            padding: 0.5rem 1rem;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+
+        /* Styles pour le bandeau défilant */
+        .scrolling-banner {
+            width: 100%;
+            overflow: hidden;
+            background-color: #ffc107; /* Couleur jaune */
+            color: #333;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .scrolling-banner-inner {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+
+        .scrolling-banner-text {
+            display: inline-block;
+            padding-right: 2rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @keyframes marquee {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Styles pour le logo et le titre Omega Informatique */
+        .omega-section {
+            margin-bottom: 2rem;
+            padding-left: var(--spacing-unit);
+            display: flex; /* Utilisation de Flexbox pour aligner les éléments */
+            align-items: center; /* Aligne les éléments verticalement au centre */
+            flex-wrap: wrap; /* Permet aux éléments de passer à la ligne sur petits écrans */
+        }
+
+        .omega-title {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-right: 1rem; /* Marge à droite pour séparer le titre des images */
+            margin-bottom: 0; /* Supprime la marge en bas du titre */
+            font-weight: bold;
+            flex-shrink: 0; /* Empêche le titre de rétrécir */
+        }
+
+        .omega-images-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem; /* Espace entre les images */
+            flex-wrap: wrap; /* Permet aux images de passer à la ligne */
+        }
+
+        .omega-logo,
+        .omega-additional-image {
+            max-width: 100px; /* Taille des logos diminuée pour les 3 images */
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Styles généraux pour les carrousels de cartes */
+        .offers-section, .hero-banner, .home-categories {
+            padding: 2rem 0;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .cards-carousel .carousel-item {
+            padding: 0 1rem;
+        }
+        
+        .cards-carousel .carousel-inner .d-flex {
+            justify-content: space-around;
+        }
+        
+        .card-container {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin: 0.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: transform 0.2s ease-in-out;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 1rem;
+            flex: 1; /* Permet au contenu de s'étendre et d'aligner les boutons */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Boutons d'action */
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 10px;
+        }
+        
+        .btn-whatsapp, .btn-view-product {
+            flex-grow: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: #fff;
+        }
+        .btn-whatsapp:hover {
+            background-color: #128c7e;
+        }
+        
+        .btn-view-product {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+        .btn-view-product:hover {
+            background-color: #327ac0;
+        }
+
+        /* Modal pour l'affichage des détails */
+        .modal-content {
+            border-radius: 8px;
+        }
+        .modal-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .modal-body h4, .modal-body p {
+            margin-top: 1rem;
+        }
+        /* Style pour la description dans la modale */
+        #modalDescription {
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: left;
+            padding-right: 5px;
+        }
+
+        /* Ajustements pour les carrousels spécifiques */
+        .offers-carousel .card-image {
+            height: 250px;
+        }
+
+        .categories-carousel .card-image {
+            height: 150px;
+        }
+        
+        .categories-carousel .card-content {
+            text-align: center;
+        }
+        
+        .categories-carousel .card-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--text-color);
+            margin: 0;
+        }
+        .categories-carousel .card-actions {
+             justify-content: center;
+        }
+
+        /* Styles spécifiques au carrousel principal */
+        .hero-carousel .card-image {
+            height: 300px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0,0,0,0);
+            border: 0;
+        }
+
+        /* Style spécifique pour le menu de navigation */
+        .navbar-custom {
+            background-color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            margin-top: 1rem;
+            border-radius: 8px;
+        }
+
+        .navbar-custom .nav-link,
+        .navbar-custom .dropdown-toggle {
+            color: #fff !important;
+        }
+
+        .navbar-custom .dropdown-menu {
+            background-color: #3e5060;
+            border: none;
+        }
+
+        .navbar-custom .dropdown-item {
+            color: #fff;
+        }
+
+        .navbar-custom .dropdown-item:hover,
+        .navbar-custom .dropdown-item:focus {
+            background-color: var(--primary-color);
+        }
+
+        /* Pied de page */
+        .footer {
+            margin-top: 4rem;
+        }
+
+        .footer-newsletter {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-newsletter__content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-newsletter__content p {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 1rem;
+        }
+
+        .newsletter-form__input {
+            flex-grow: 1;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .newsletter-form__button {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .footer-links {
+            background-color: #dc3545;
+            color: #fff;
+            padding: 2rem 0;
+        }
+
+        .footer-links__list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+
+        .footer-links__list-item a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links__list-item a:hover {
+            color: #eee;
+        }
+        .footer-bottom {
+            background-color: var(--secondary-color);
+            color: #fff;
+            padding: 1rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <div class="wrap">
+            <header class="header">
+                <div class="header__inner">
+                    <a href="#" class="header-logo">
+                        <img src="{{ url_for('static', filename='images/bmw1.jpg') }}" alt="Logo Expat-Dakar" class="header-logo__image">
+                    </a>
+                    
+                    <div class="global-search">
+                        <form method="GET" action="/annonces" class="global-search__form">
+                            <input placeholder="Je recherche..." class="global-search__query-input" name="q" type="text" id="q">
+                            <button type="submit" class="btn global-search__button">Rechercher</button>
+                        </form>
+                    </div>
+                    
+                    <div class="header__buttons-section">
+                        <div class="header-auth">
+                            <a href="/compte/login" class="btn btn-default header-auth__item">Connexion / Inscription</a>
+                        </div>
+                        <div class="header-cta">
+                            <a href="/compte/listing/create/listing" class="btn btn-primary header-cta__button">Vendre</a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+                <div class="container-fluid">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="devwebDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Dev Web
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="devwebDropdown">
+                                    <li><a class="dropdown-item" href="#">HTML/CSS</a></li>
+                                    <li><a class="dropdown-item" href="#">JavaScript</a></li>
+                                    <li><a class="dropdown-item" href="#">Back-end</a></li>
+                                    <li><a class="dropdown-item" href="#">Frameworks</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="reseauDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Réseau
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="reseauDropdown">
+                                    <li><a class="dropdown-item" href="#">Câblage</a></li>
+                                    <li><a class="dropdown-item" href="#">Sécurité</a></li>
+                                    <li><a class="dropdown-item" href="#">Administration</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="informatiqueDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Informatique
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="informatiqueDropdown">
+                                    <li><a class="dropdown-item" href="#">Matériel</a></li>
+                                    <li><a class="dropdown-item" href="#">Logiciels</a></li>
+                                    <li><a class="dropdown-item" href="#">Maintenance</a></li>
+                                </ul>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Autres Rubriques</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+            
+            <div class="scrolling-banner">
+                <div class="scrolling-banner-inner">
+                    <span class="scrolling-banner-text">OMEGA INFORMATIQUE</span>
+                    <span class="scrolling-banner-text">INTERMEDIATION</span>
+                    <span class="scrolling-banner-text">LOCATION VENTE VOITURE</span>
+                    <span class="scrolling-banner-text">OMEGA INFORMATIQUE</span>
+                    <span class="scrolling-banner-text">INTERMEDIATION</span>
+                    <span class="scrolling-banner-text">LOCATION VENTE VOITURE</span>
+                </div>
+            </div>
+
+            <div class="omega-section">
+                <h2 class="omega-title">OMEGA INFORMATIQUE</h2>
+                <div class="omega-images-container">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="Logo Omega Informatique" class="omega-logo">
+                    <img src="{{ url_for('static', filename='images/2.jpg') }}" alt="Image 2" class="omega-additional-image">
+                    <img src="{{ url_for('static', filename='images/3.jpg') }}" alt="Image 3" class="omega-additional-image">
+                </div>
+            </div>
+
+            <div class="hero-banner">
+                <div id="heroCarousel" class="carousel slide cards-carousel hero-carousel" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="d-flex justify-content-around">
+                                <div class="card-container text-decoration-none">
+                                    <img src="{{ url_for('static', filename='images/bmw1.jpg') }}" alt="BMW Série 3 - 2022" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">BMW Série 3 - 2022</h4>
+                                        <p class="card-text">Climatisation, Sièges en cuir</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="BMW Série 3 - 2022" data-description="Magnifique BMW Série 3 de 2022, excellent état. Full options avec climatisation automatique, sièges en cuir, toit ouvrant panoramique, système de navigation GPS, et aide au stationnement. Faible kilométrage. Visible à Dakar." data-image="{{ url_for('static', filename='images/bmw1.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-md-block">
+                                    <img src="{{ url_for('static', filename='images/bmw2.jpg') }}" alt="BMW X5 - Tout-terrain" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">BMW X5 - Tout-terrain</h4>
+                                        <p class="card-text">Boîte automatique, Jantes alliage</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="BMW X5 - Tout-terrain" data-description="BMW X5 robuste et élégant. Moteur puissant, boîte automatique, jantes alliage 20 pouces, système audio premium Harman Kardon, et caméras 360°. Parfait pour la ville et les escapades. Disponible à Mermoz." data-image="{{ url_for('static', filename='images/bmw2.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-lg-block">
+                                    <img src="{{ url_for('static', filename='images/bmw3.jpg') }}" alt="BMW iX électrique" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">BMW iX électrique</h4>
+                                        <p class="card-text">Autonomie 500km, Recharge rapide</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="BMW iX électrique" data-description="Découvrez la BMW iX 100% électrique. Autonomie impressionnante de 500 km, recharge rapide, intérieur futuriste avec grand écran incurvé, et assistances à la conduite avancées. Une expérience de conduite silencieuse et puissante. À voir à Thiès." data-image="{{ url_for('static', filename='images/bmw3.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Précédent</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Suivant</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="home-categories">
+                <h3 class="section-header">Catégories populaires</h3>
+                <div id="categoriesCarousel" class="carousel slide cards-carousel categories-carousel" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="d-flex justify-content-around">
+                                <div class="card-container text-decoration-none">
+                                    <img src="{{ url_for('static', filename='images/ford1.jpg') }}" alt="Catégorie Véhicules" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Véhicules</h4>
+                                        <p class="card-text">Voitures, motos, pièces détachées...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="Catégorie Véhicules" data-description="Explorez toutes les annonces de véhicules : voitures (BMW, Toyota, Ford), motos, vélos, et bien plus encore. Trouvez la bonne affaire pour votre prochain déplacement au Sénégal." data-image="{{ url_for('static', filename='images/ford1.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-md-block">
+                                    <img src="{{ url_for('static', filename='images/ford2.jpg') }}" alt="Catégorie Emploi" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Emploi</h4>
+                                        <p class="card-text">Offres, stages, CV...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="Catégorie Emploi" data-description="Trouvez votre prochain emploi ou le candidat idéal. Stages et offres d'emploi disponibles dans divers secteurs d'activité à Dakar et environs." data-image="{{ url_for('static', filename='images/ford2.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-lg-block">
+                                    <img src="{{ url_for('static', filename='images/ford3.jpg') }}" alt="Catégorie Immobilier" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Immobilier</h4>
+                                        <p class="card-text">Vente, location, bureaux...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="Catégorie Immobilier" data-description="Découvrez toutes nos annonces immobilières : maisons, appartements, terrains et locaux commerciaux. Trouvez votre nouveau chez-vous ou investissement à Dakar." data-image="{{ url_for('static', filename='images/ford3.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                             <div class="d-flex justify-content-around">
+                                <div class="card-container text-decoration-none">
+                                    <img src="{{ url_for('static', filename='images/toyota1.jpg') }}" alt="Catégorie Services" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Services</h4>
+                                        <p class="card-text">Ménage, réparation, cours...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="Catégorie Services" data-description="Trouvez des professionnels qualifiés pour tous vos besoins : réparations, ménage, cours particuliers, et plus encore. Gagnez du temps et confiez vos tâches à des experts au Sénégal." data-image="{{ url_for('static', filename='images/toyota1.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-md-block">
+                                    <img src="{{ url_for('static', filename='images/toyota2.jpg') }}" alt="Catégorie Informatique" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Informatique</h4>
+                                        <p class="card-text">Ordinateurs, accessoires, maintenance...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal"
+                                                    data-title="Catégorie Informatique" data-description="Tout ce dont vous avez besoin pour votre équipement informatique : ordinateurs portables, accessoires, logiciels et services de maintenance. Restez connecté et performant à Dakar." data-image="{{ url_for('static', filename='images/toyota2.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-lg-block">
+                                    <img src="{{ url_for('static', filename='images/bmw4.jpg') }}" alt="Catégorie Loisirs" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Loisirs</h4>
+                                        <p class="card-text">Jeux, instruments, sport...</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Catégorie Loisirs" data-description="Tout pour vos loisirs et passions : jeux vidéo, instruments de musique, articles de sport et plus encore. Trouvez l'équipement idéal pour vos activités à Dakar." data-image="{{ url_for('static', filename='images/bmw4.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#categoriesCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Précédent</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#categoriesCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Suivant</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="offers-section">
+                <h3 class="section-header">Location / Vente</h3>
+                <div id="offersCarousel" class="carousel slide cards-carousel" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="d-flex justify-content-around">
+                                <div class="card-container text-decoration-none">
+                                    <img src="{{ url_for('static', filename='images/pub1.jpg') }}" alt="Offre 1" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Mini voiture de course</h4>
+                                        <p class="card-text">Voiture de course pour enfants, neuve</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Mini voiture de course" data-description="Voiture de course miniature pour enfants, en excellent état. Parfaite pour le divertissement en intérieur et en extérieur. Moteur électrique, commande à distance et siège confortable." data-image="{{ url_for('static', filename='images/p1.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-md-block">
+                                    <img src="{{ url_for('static', filename='images/pub2.jpg') }}" alt="Offre 2" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Ordinateur portable Gaming</h4>
+                                        <p class="card-text">Puissant PC portable, carte graphique NVIDIA</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Ordinateur portable Gaming" data-description="PC portable de gaming performant. Processeur Intel Core i7, 16 Go de RAM, carte graphique NVIDIA GeForce RTX 3060. Idéal pour les jeux et la création de contenu. État impeccable." data-image="{{ url_for('static', filename='images/p2.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-lg-block">
+                                    <img src="{{ url_for('static', filename='images/pub3.jpg') }}" alt="Offre 3" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Appartement F3, Dakar</h4>
+                                        <p class="card-text">3 pièces, salon spacieux, cuisine équipée</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Appartement F3, Dakar" data-description="Appartement F3 moderne en location. Situé dans un quartier calme et sécurisé de Dakar. Composé de 3 pièces, d'un grand salon, d'une cuisine équipée, et de deux salles de bain. Proche des commodités." data-image="{{ url_for('static', filename='images/p3.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <div class="d-flex justify-content-around">
+                                <div class="card-container text-decoration-none">
+                                    <img src="{{ url_for('static', filename='images/pub1.jpg') }}" alt="Offre 4" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Téléphone Android haut de gamme</h4>
+                                        <p class="card-text">Écran AMOLED, appareil photo 108MP</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Téléphone Android haut de gamme" data-description="Téléphone Android haut de gamme, en parfait état. Écran AMOLED 120Hz, triple appareil photo 108MP, processeur Snapdragon 8 Gen 1, batterie longue durée. Fourni avec chargeur et écouteurs." data-image="{{ url_for('static', filename='images/p4.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-md-block">
+                                    <img src="{{ url_for('static', filename='images/pub1.jpg') }}" alt="Offre 5" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Vélo de montagne VTT</h4>
+                                        <p class="card-text">Cadre en aluminium, 21 vitesses, freins à disque</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Vélo de montagne VTT" data-description="Vélo tout-terrain (VTT) robuste et léger. Cadre en aluminium, 21 vitesses, freins à disque. Idéal pour les sentiers et les balades en ville. Très bon état, peu utilisé." data-image="{{ url_for('static', filename='images/p5.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card-container text-decoration-none d-none d-lg-block">
+                                    <img src="{{ url_for('static', filename='images/pub1.jpg') }}" alt="Offre 6" class="card-image">
+                                    <div class="card-content">
+                                        <h4 class="card-title">Bureau en bois moderne</h4>
+                                        <p class="card-text">Bois massif, 3 tiroirs de rangement</p>
+                                        <div class="card-actions">
+                                            <a href="https://wa.me/221776542803" class="btn btn-whatsapp" target="_blank"><i class="fab fa-whatsapp"></i> Contacter</a>
+                                            <button type="button" class="btn btn-view-product" data-bs-toggle="modal" data-bs-target="#productModal" data-title="Bureau en bois moderne" data-description="Magnifique bureau en bois massif. Design moderne avec de nombreux rangements. Parfait pour un espace de travail à domicile ou au bureau. Dimensions : 140cm x 70cm. En excellent état." data-image="{{ url_for('static', filename='images/p6.jpg') }}">
+                                                Voir
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#offersCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Précédent</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#offersCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Suivant</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="modalImage" src="" alt="" class="img-fluid">
+                    <p id="modalDescription" class="mt-3"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-newsletter">
+            <div class="wrap footer-newsletter__content">
+                <h3>Ne manquez rien, abonnez-vous à notre newsletter !</h3>
+                <p>Rejoignez notre communauté et recevez les dernières annonces et nouveautés directement dans votre boîte de réception.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Entrez votre email" class="newsletter-form__input">
+                    <button type="submit" class="newsletter-form__button">S'abonner</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-links">
+            <div class="wrap">
+                <ul class="footer-links__list">
+                    <li class="footer-links__list-item"><a href="#">Accueil</a></li>
+                    <li class="footer-links__list-item"><a href="#">Véhicules</a></li>
+                    <li class="footer-links__list-item"><a href="#">Emploi</a></li>
+                    <li class="footer-links__list-item"><a href="#">Immobilier</a></li>
+                    <li class="footer-links__list-item"><a href="#">Services</a></li>
+                    <li class="footer-links__list-item"><a href="#">Informatique</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="wrap">
+                <p>&copy; 2025 OMEGA Informatique. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var productModal = document.getElementById('productModal');
+            productModal.addEventListener('show.bs.modal', function (event) {
+                var button = event.relatedTarget;
+                var title = button.getAttribute('data-title');
+                var description = button.getAttribute('data-description');
+                var image = button.getAttribute('data-image');
+
+                var modalTitle = productModal.querySelector('.modal-title');
+                var modalImage = productModal.querySelector('#modalImage');
+                var modalDescription = productModal.querySelector('#modalDescription');
+
+                modalTitle.textContent = title;
+                modalImage.src = image;
+                modalDescription.textContent = description;
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>Administration</title></head>
+<body>
+<h2>Interface d'administration</h2>
+<table border="1">
+<tr><th>ID</th><th>Nom d'utilisateur</th><th>Rôle</th></tr>
+{% for user in utilisateurs %}
+<tr>
+  <td>{{ user[0] }}</td>
+  <td>{{ user[1] }}</td>
+  <td>{{ user[2] }}</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>

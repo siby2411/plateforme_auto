@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Nos Partenaires{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+  <h1 class="mb-4 text-center">Nos Partenaires</h1>
+  <div class="row g-4 justify-content-center">
+    {% for p in partenaires %}
+      <div class="col-6 col-sm-4 col-md-3 text-center">
+        <a href="{{ url_for('main.detail_partenaire', partenaire_id=p.id) }}">
+          <img src="{{ url_for('static', filename=p.logo) }}" alt="{{ p.nom }}" class="img-fluid rounded mb-2" style="max-height: 150px;">
+          <h5>{{ p.nom }}</h5>
+        </a>
+      </div>
+    {% else %}
+      <p>Aucun partenaire trouvé.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
+

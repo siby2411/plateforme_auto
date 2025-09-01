@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord Admin{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Tableau de Bord Administrateur</h1>
+
+<div class="row g-4">
+  <div class="col-md-3">
+    <a href="{{ url_for('main.ajouter_client') }}" class="btn btn-outline-primary w-100 py-3">
+      Ajouter Client
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.ajouter_location') }}" class="btn btn-outline-success w-100 py-3">
+      Ajouter Location
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.ajouter_voiture') }}" class="btn btn-outline-warning w-100 py-3">
+      Ajouter Voiture
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.liste_voitures') }}" class="btn btn-primary w-100 py-3">
+      Liste des Voitures
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.liste_locations') }}" class="btn btn-success w-100 py-3">
+      Liste des Locations
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.etat_ventes_locations') }}" class="btn btn-info w-100 py-3">
+      Etat Ventes/Locations
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.clients') }}" class="btn btn-secondary w-100 py-3">
+      Liste des Clients
+    </a>
+  </div>
+  <div class="col-md-3">
+    <a href="{{ url_for('main.galerie') }}" class="btn btn-dark w-100 py-3">
+      Galerie
+    </a>
+  </div>
+</div>
+
+<!-- Vous pouvez compléter avec des graphiques, statistiques, etc. -->
+
+{% endblock %}
+

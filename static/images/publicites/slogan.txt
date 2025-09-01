@@ -1,0 +1,237 @@
+merci  de concevoir une plateforme intermediation
+ de vente et location voiture   la societe  s appele
+ omega informatique developpement web Mr Siby 776542803 
+  la page informatique  affiche des sogans de marketing   pour la societe   des  messages  de conseil de professionnalise  des images des differents partenaires  chaque image pointera vers la liste des voitures
+  des partenaires  avec code html bootstrap   les prix des voitures modeles 
+
+
+lienn  
+
+https://mgx.dev/chat/642e2f3c755846edabe10d69628bf5d1
+
+Fonctionnalités Implémentées :
+🏢 Page d’entreprise complète
+Navigation responsive avec le nom “Omega Informatique”
+Section héro avec présentation de l’entreprise
+Contact M. Siby - 776542803
+📢 Slogans Marketing
+“Confiance & Sécurité” - Partenaires vérifiés et certifiés
+“Meilleurs Prix” - Comparaison des offres
+“Service Rapide” - Processus simplifié
+💡 Messages de Conseil Professionnels
+Conseil d’Achat : Vérification historique et documents
+Conseil de Location : Contrats et assurance
+Financement : Comparaison et négociation
+Entretien : Maintenance et pièces de qualité
+🤝 Section Partenaires Interactive
+Auto Plus - Spécialiste véhicules neufs
+Car Expert - Véhicules d’occasion certifiés
+Premium Rent - Location de luxe
+Speed Rent - Location courte durée
+Chaque image de partenaire est cliquable et filtre automatiquement les véhicules correspondants.
+
+🚗 Catalogue de Véhicules
+Auto Plus : Peugeot 308 (25,900€), Renault Clio (18,500€)
+Car Expert : Volkswagen Golf (22,900€), BMW Série 3 (28,900€)
+Premium Rent : Mercedes Classe C (120€/jour), Audi A4 (95€/jour)
+Speed Rent : Citroën C3 (35€/jour), Fiat 500 (30€/jour)
+🎨 Design & Fonctionnalités
+Design responsive avec Bootstrap 5
+Animations et effets hover
+Filtrage par partenaire
+Boutons de contact WhatsApp intégrés
+Navigation fluide entre sections
+La plateforme est maintenant entièrement fonctionnelle et prête à être utilisée ! Vous pouvez tester toutes les interactions : cliquer sur les partenaires, filtrer les véhicules, et contacter via les boutons.
+
+Remix v1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+from flask import Flask, render_template, request, redirect, url_for, send_file, abort
+import psycopg2
+from decimal import Decimal
+import datetime
+import psycopg2.extras
+import io
+from xhtml2pdf import pisa
+from datetime import datetime
+
+app = Flask(__name__)
+
+
+
+
+
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+def get_db_connection():
+    conn = psycopg2.connect(
+        host="localhost",
+        database="gestion_restaurant",
+ 
+        user="postgres",         
+        password="123" ,         
+        port=5434
+    )
+    return conn
+
+
+# ---------- Ajouter facture ----------
+@app.route("/ajouter_facture", methods=["GET", "POST"])
+def ajouter_facture():
+    conn = get_db_connection()
+    cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+
+    if request.method == "POST":
+        # Récupération du client
+        id_client = request.form.get("id_client")
+        if id_client:
+            id_client = int(id_client)
+        else:
+            id_client = None
+
+        # Création d'une facture (numero_facture généré par timestamp si pas de trigger)
+        date = datetime.date.today()
+        numero_facture = int(datetime.datetime.now().timestamp())
+        total_euros = Decimal("0.0")
+        total_quantites = 0
+
+        # Insertion temporaire pour récupérer id_facture
+        cur.execute("INSERT INTO facture (id_client, date_facture, montant_total, total_produits, numero_facture) VALUES (%s,%s,%s,%s,%s) RETURNING id",
+                    (id_client, date, 0, 0, numero_facture))
+        id_facture = cur.fetchone()['id']
+
+        # Parcours des produits (10 lignes possibles dans le formulaire)
+        for i in range(1, 11):
+            pid = request.form.get(f"id_produit_{i}")
+            qte = request.form.get(f"quantite_{i}")
+
+            if not pid or not qte:
+                continue
+            try:
+                pid_int = int(pid)
+                qte_int = int(qte)
+                if qte_int <= 0:
+                    continue
+            except ValueError:
+                continue
+
+            # Récupération du prix unitaire et stock du produit
+            cur.execute("SELECT prix_unitaire, stock FROM produit WHERE id = %s", (pid_int,))
+            prod = cur.fetchone()
+            if not prod:
+                continue
+            prix_unitaire = Decimal(prod['prix_unitaire'])
+            prix_total = prix_unitaire * Decimal(qte_int)
+
+            # Insertion dans detail_facture
+            cur.execute("""
+                INSERT INTO detail_facture (id_facture, id_produit, quantite, prix_total)
+                VALUES (%s,%s,%s,%s)
+            """, (id_facture, pid_int, qte_int, prix_total))
+
+            # Mise à jour stock produit
+            cur.execute("UPDATE produit SET stock = stock - %s WHERE id = %s", (qte_int, pid_int))
+
+            total_euros += prix_total
+            total_quantites += qte_int
+
+        # Mise à jour de la facture
+        cur.execute("""
+            UPDATE facture
+            SET montant_total = %s, total_produits = %s
+            WHERE id = %s
+        """, (total_euros, total_quantites, id_facture))
+
+        conn.commit()
+        cur.close()
+        conn.close()
+        return redirect(url_for("ajouter_facture"))  # Retour ou vers liste factures
+
+    # GET -> charger clients et produits pour le formulaire
+    cur.execute("SELECT id, code_client, nom FROM client ORDER BY nom")
+    clients = cur.fetchall()
+
+    cur.execute("SELECT id, code_produit, nom, prix_unitaire, stock FROM produit ORDER BY code_produit")
+    produits = cur.fetchall()
+
+    cur.close()
+    conn.close()
+    return render_template("ajouter_facture.html", clients=clients, produits=produits)
+
+# ---------- Export PDF (produits) ----------
+@app.route("/export_pdf/produits")
+def export_pdf_produits():
+    conn = psycopg2.connect(
+        host="localhost",
+        database="gestion_restaurant",
+        user="postgres",
+        password="123",
+        port=5434
+    )
+    cur = conn.cursor(cursor_factory=psycopg2.extras.DictCursor)
+    cur.execute("SELECT code_produit, nom, prix_unitaire, stock FROM produit ORDER BY code_produit")
+    produits = cur.fetchall()
+    conn.close()
+
+    html = render_template("produits_pdf.html", produits=produits)
+    result = io.BytesIO()
+    pisa_status = pisa.CreatePDF(html, dest=result)
+    if pisa_status.err:
+        return "Erreur création PDF", 500
+
+    result.seek(0)
+    return send_file(result, mimetype="application/pdf", download_name="produits.pdf")
+
+
+# ---------- Main ----------
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
+

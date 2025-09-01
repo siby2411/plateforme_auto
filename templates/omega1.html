@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr-FR">
+<head>
+    <meta charset="UTF-8">
+    <title>OMEGA LOCATIONS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+    <link rel='dns-prefetch' href='//s.w.org' />
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+        .header {
+            background-color: #f8f9fa;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .header .logo img {
+            max-height: 80px;
+            width: auto;
+        }
+        .navbar-custom .nav-link, .navbar-custom .dropdown-toggle {
+            color: #333 !important;
+            font-weight: bold;
+        }
+        .navbar-custom .nav-link:hover {
+            color: #dc3545 !important;
+        }
+        .hero-section {
+            background-image: url("{{ url_for('static', filename='images/auto3.jpg') }}");
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+        .hero-overlay {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 50px;
+        }
+        .hero-section h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .hero-section h2 {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .section-title {
+            text-align: center;
+            padding: 2rem 0;
+            font-weight: bold;
+        }
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .btn-primary {
+            background-color: #dc3545;
+            border-color: #dc3545;
+        }
+        .btn-primary:hover {
+            background-color: #c82333;
+            border-color: #bd2130;
+        }
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+        /* Nouveaux styles pour les sections avec image d'arrière-plan */
+        .background-section {
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .background-section .overlay {
+            background-color: rgba(0, 0, 0, 0.6); /* Fond semi-transparent pour la lisibilité */
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .background-section h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px #000;
+        }
+        .background-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 3px #000;
+        }
+        .background-section .btn-reserve {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+        .background-section .btn-reserve:hover {
+            background-color: #c82333;
+        }
+        /* Styles spécifiques pour chaque section mis à jour */
+        .group-travel-bg {
+            background-image: url("{{ url_for('static', filename='images/auto2.jpg') }}");
+        }
+        .events-bg {
+            background-image: url("{{ url_for('static', filename='images/auto4.jpg') }}");
+        }
+        /* Nouveau style pour l'effet de survol sur les cartes de voiture */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease-in-out;
+        }
+        /* Styles pour la bannière publicitaire animée */
+        .promo-banner {
+            background-color: #ffcc00; /* Couleur pour une bannière publicitaire */
+            color: #333;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+            animation: pulse 1.5s infinite; /* Animation de pulsation */
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    
+    <section class="promo-banner">
+        <p>🎉 PROMOTION DU MOIS : -15% SUR TOUTES LES LOCATIONS !</p>
+    </section>
+
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="#">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="OMEGA Locations">
+                </a>
+            </div>
+            <nav class="navbar navbar-expand-lg navbar-light">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">ACCUEIL</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#services">NOS SERVICES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#vehicles">NOS VÉHICULES</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#reservations">RÉSERVATION</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">CONTACT</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-overlay">
+                <h1>OMEGA LOCATION VÉHICULES</h1>
+                <h2>Louez votre véhicule en toute tranquillité grâce à notre système performant de location moderne et technologique.</h2>
+            </div>
+        </section>
+
+        <section id="services" class="container py-5">
+            <h2 class="section-title">Nous faisons plus que de la location de véhicules</h2>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-car fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Location courte durée</h5>
+                            <p class="card-text">Pour vos voyages d'affaires ou de loisirs, louez un véhicule pour quelques heures ou quelques jours.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-route fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Transfert</h5>
+                            <p class="card-text">Nous assurons vos transferts aéroport ou inter-villes en toute sécurité et confort.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <i class="fas fa-heart fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Véhicule de Mariage</h5>
+                            <p class="card-text">Une journée spéciale mérite une voiture spéciale. Louez une voiture de luxe pour votre mariage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="background-section group-travel-bg">
+            <div class="overlay">
+                <h3>Pour vos voyages en groupe</h3>
+                <p>Nos bus sont l’option idéale pour vos voyages en groupe, vos pèlerinages religieux, sorties pédagogiques, Team Buildings & Colonies de vacances.</p>
+                <a href="#reservations" class="btn-reserve">RÉSERVER UN BUS</a>
+            </div>
+        </section>
+
+        <section class="background-section events-bg">
+            <div class="overlay">
+                <h3>Pour vos événements heureux</h3>
+                <p>Nous vous accompagnons dans vos moments de bonheur. OMEGA loue aussi les véhicules de mariage.</p>
+                <a href="#reservations" class="btn-reserve">RÉSERVER UNE VOITURE DE MARIAGE</a>
+            </div>
+        </section>
+
+        <section id="vehicles" class="container py-5">
+            <h2 class="section-title">Notre Gamme de Véhicules</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto1.jpg') }}" class="card-img-top" alt="Voiture 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Alpha</h5>
+                            <p class="card-text">Une citadine élégante et performante, idéale pour la conduite en ville.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto2.jpg') }}" class="card-img-top" alt="Voiture 2">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Beta</h5>
+                            <p class="card-text">Berline de luxe pour un confort optimal sur toutes les routes.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto3.jpg') }}" class="card-img-top" alt="Voiture 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Gamma</h5>
+                            <p class="card-text">Un mélange parfait de sportivité et de confort pour vos déplacements.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto4.jpg') }}" class="card-img-top" alt="Voiture 4">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Delta</h5>
+                            <p class="card-text">Robuste et tout-terrain, prêt pour l'aventure.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto1.jpg') }}" class="card-img-top" alt="Voiture 5">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Epsilon</h5>
+                            <p class="card-text">Un monospace spacieux, idéal pour les voyages en famille.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ url_for('static', filename='images/auto2.jpg') }}" class="card-img-top" alt="Voiture 6">
+                        <div class="card-body">
+                            <h5 class="card-title">Modèle Zeta</h5>
+                            <p class="card-text">Compacte et fiable, parfaite pour la conduite quotidienne.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="reservations" class="container py-5">
+            <h2 class="section-title">Réservez votre véhicule</h2>
+            <div class="card p-4">
+                <form action="#" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <input type="text" class="form-control" placeholder="Prénom et Nom" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="email" class="form-control" placeholder="Email" required>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" required>
+                                <option value="">Type de Location</option>
+                                <option value="Location courte durée">Location courte durée</option>
+                                <option value="Transfert">Transfert</option>
+                                <option value="Véhicule de Mariage">Véhicule de Mariage</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <select class="form-select" required>
+                                <option value="">Chauffeur</option>
+                                <option value="Avec chauffeur">Avec chauffeur</option>
+                                <option value="Sans chauffeur">Sans chauffeur</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="date" class="form-control" placeholder="Date début réservation" required>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="date" class="form-control" placeholder="Date fin réservation" required>
+                        </div>
+                        <div class="col-12">
+                            <select class="form-select" required>
+                                <option value="">Véhicule</option>
+                                <option value="Modèle Alpha">Modèle Alpha</option>
+                                <option value="Modèle Beta">Modèle Beta</option>
+                                <option value="Modèle Gamma">Modèle Gamma</option>
+                                <option value="Modèle Delta">Modèle Delta</option>
+                                <option value="Modèle Epsilon">Modèle Epsilon</option>
+                                <option value="Modèle Zeta">Modèle Zeta</option>
+                            </select>
+                        </div>
+                        <div class="col-12 text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">RÉSERVER OMEGA</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+    
+    <hr>
+    
+    <footer id="contact" class="footer">
+        <div class="container">
+            <h4 class="text-white">Contactez-nous</h4>
+            <p>Adresse: Sacre Coeur 3, Dakar</p>
+            <p>Téléphone: +221 77 654 28 03</p>
+            <p>Email: contact@sibymohamed24.com</p>
+            <p>&copy; 2025 Copyright Mr SIBY Tous droits réservés.</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

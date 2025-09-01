@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des Voitures{% endblock %}
+
+{% block content %}
+<h2>Liste des Voitures</h2>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Modèle</th>
+      <th>Marque</th>
+      <th>Année</th>
+      <th>Prix</th>
+      <th>Statut</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for voiture in voitures %}
+    <tr>
+      <td>{{ voiture.modele }}</td>
+      <td>{{ voiture.marque }}</td>
+      <td>{{ voiture.annee }}</td>
+      <td>{{ voiture.prix }}</td>
+      <td>{{ voiture.statut }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Liste des voitures</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="container mt-4">
+
+<h1>Liste des voitures</h1>
+
+<table class="table table-striped table-bordered align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Immatriculation</th>
+            <th>Moteur</th>
+            <th>Boîte de vitesse</th>
+            <th>Modèle</th>
+            <th>Catégorie</th>
+            <th>Date fabrication</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for voiture in voitures %}
+        <tr>
+            <td>{{ voiture[0] }}</td>
+            <td>{{ voiture[1] }}</td>
+            <td>{{ voiture[2] }}</td>
+            <td>{{ voiture[3] }}</td>
+            <td>{{ voiture[4] }}</td>
+            <td>{{ voiture[5] }}</td>
+            <td>{{ voiture[6].strftime('%d/%m/%Y') if voiture[6] else '' }}</td>
+            <td>
+                {% if voiture[7] %}
+                    <img src="data:image/jpeg;base64,{{ voiture[7]|b64encode }}" alt="Image voiture" style="height:100px;" />
+                {% else %}
+                    Aucune image
+                {% endif %}
+            </td>
+            <td>
+                <a href="{{ url_for('main.modifier_voiture', id=voiture[0]) }}" class="btn btn-primary btn-sm">Modifier</a>
+                <a href="{{ url_for('main.supprimer_voiture', id=voiture[0]) }}" class="btn btn-danger btn-sm">Supprimer</a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

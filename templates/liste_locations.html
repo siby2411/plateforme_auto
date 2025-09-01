@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Liste des Locations{% endblock %}
+
+{% block content %}
+<h2>Liste des Locations</h2>
+<table class="table table-hover">
+  <thead>
+    <tr>
+      <th>Client</th>
+      <th>Voiture</th>
+      <th>Date début</th>
+      <th>Date fin</th>
+      <th>Montant</th>
+      <th>Statut</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for location in locations %}
+    <tr>
+      <td>{{ location.client }}</td>
+      <td>{{ location.voiture }}</td>
+      <td>{{ location.date_debut }}</td>
+      <td>{{ location.date_fin }}</td>
+      <td>{{ location.montant }}</td>
+      <td>{{ location.statut }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+
